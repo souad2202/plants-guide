@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title> كاشف النباتات السامة </title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f5efe3;
+        --ink: #2b2a26;
+        --muted: #7b7566;
+        --line: #d9cfba;
+        --card: #fffdf8;
+        --leaf: #3f6b4a;
+        --bad: #a63a2b;
+        --badbg: #f8e3de;
+        --good: #3f6b4a;
+        --goodbg: #e4eedf;
+        --warn: #8a6a1c;
+        --warnbg: #f6ecd0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Cairo, Tahoma, sans-serif;
+        line-height: 1.9;
+        background-image: radial-gradient(#e9e0cc 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      header {
+        text-align: center;
+        padding: 34px 16px 10px;
+      }
+      header h1 {
+        font-family: Amiri, serif;
+        font-size: 2.6rem;
+        margin: 0;
+        color: var(--leaf);
+        letter-spacing: 1px;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+      }
+      header .orn {
+        color: var(--line);
+        letter-spacing: 6px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      aside {
+        position: sticky;
+        top: 16px;
+      }
+      .panel,
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 18px;
+        margin-bottom: 18px;
+        box-shadow:
+          0 2px 0 var(--line),
+          0 12px 24px rgba(80, 60, 20, 0.06);
+      }
+      .panel h2 {
+        font-family: Amiri, serif;
+        margin: 0 0 10px;
+        color: var(--leaf);
+        font-size: 1.3rem;
+      }
+      .pick {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 26px 10px;
+        border: 1.5px dashed var(--leaf);
+        border-radius: 4px;
+        cursor: pointer;
+        color: var(--leaf);
+        font-weight: 600;
+        text-align: center;
+      }
+      .pick .big {
+        font-size: 2.2rem;
+      }
+      .pick input {
+        display: none;
+      }
+      #preview {
+        display: none;
+        width: 100%;
+        max-height: 280px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 6px solid #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        margin-bottom: 12px;
+        transform: rotate(-1.2deg);
+      }
+      button {
+        font: inherit;
+        background: var(--leaf);
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        padding: 12px;
+        width: 100%;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      button.sec {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      /* بطاقة النتيجة */
+      #out .card {
+        counter-reset: sec;
+        position: relative;
+      }
+      .name {
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+      }
+      .name b {
+        font-family: Amiri, serif;
+        font-size: 2rem;
+        display: block;
+        line-height: 1.4;
+      }
+      .name span {
+        color: var(--muted);
+        font-style: italic;
+      }
+      .verdict {
+        width: max-content;
+        max-width: 100%;
+        margin: 16px auto 6px;
+        padding: 8px 26px;
+        font-family: Amiri, serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        border: 3px double currentColor;
+        border-radius: 6px;
+        transform: rotate(-3deg);
+        text-align: center;
+      }
+      .v-bad {
+        color: var(--bad);
+        background: var(--badbg);
+      }
+      .v-good {
+        color: var(--good);
+        background: var(--goodbg);
+      }
+      .v-warn {
+        color: var(--warn);
+        background: var(--warnbg);
+      }
+      h3 {
+        counter-increment: sec;
+        font-family: Amiri, serif;
+        font-size: 1.2rem;
+        color: var(--leaf);
+        margin: 20px 0 2px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      h3::before {
+        content: counter(sec, arabic-indic);
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--leaf);
+        color: #fff;
+        font-size: 0.85rem;
+        font-family: Cairo;
+      }
+      p {
+        margin: 4px 0;
+      }
+      ul {
+        margin: 4px 0;
+        padding-right: 20px;
+      }
+      .sym {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .sym li {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        background: #f3ecdc;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 2px 14px 2px 10px;
+        font-size: 0.92rem;
+      }
+      .ic {
+        font-size: 1.2rem;
+      }
+      .gallery {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+      }
+      .gallery img {
+        height: 110px;
+        border-radius: 4px;
+        border: 4px solid #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+      .help {
+        background: var(--warnbg);
+        color: var(--warn);
+        border-right: 4px solid var(--warn);
+        padding: 12px;
+        margin-top: 16px;
+        border-radius: 4px;
+      }
+      .hist {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .hist img {
+        width: 52px;
+        height: 52px;
+        object-fit: cover;
+        border-radius: 3px;
+        border: 3px solid #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      }
+      .small {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .center {
+        text-align: center;
+      }
+      .err {
+        color: var(--bad);
+        text-align: center;
+      }
+      footer {
+        max-width: 1000px;
+        margin: auto;
+        padding: 0 16px 40px;
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="orn">❦ ❦ ❦</div>
+      <h1>المشتل</h1>
+      <p>دليلك لمعرفة النباتات السامة من صورة</p>
+    </header>
+
+    <div class="wrap">
+      <aside>
+        <div class="panel">
+          <h2>١. أضيفي صورة</h2>
+          <img id="preview" alt="الصورة المختارة" />
+          <label class="pick">
+            <span class="big">🌱</span>
+            <span id="pickText">اضغطي لاختيار صورة النبتة</span>
+            <input type="file" id="file" accept="image/*" />
+          </label>
+          <button id="go" disabled>حلّل النبتة</button>
+        </div>
+        <div class="panel">
+          <h2>🕘 السجل</h2>
+          <div id="history"></div>
+          <button class="sec" id="clear">مسح السجل</button>
+        </div>
+      </aside>
+
+      <main>
+        <div id="out">
+          <div class="panel center">
+            <p class="small">ستظهر هنا بطاقة النبتة بعد التحليل.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <p class="small center">
+        النتائج تقديرية ولا تغني عن خبير نباتات. عند الشك لا تأكل النبات ولا
+        تلمسه، وفي حال التسمم اتصل بالطوارئ فوراً.
+      </p>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
