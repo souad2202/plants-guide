@@ -31,7 +31,10 @@ or a poison control center.
 ## Data
 Images were collected for 15 classes (3717 train / 1054 valid / 588 test).
 The images are not included in this repository.
-Source: [write here where you collected the images]
+
+Source: Kaggle "Poisonous Plants Dataset" and Kaggle "Flowers Recognition",
+extended with web-collected images for hydrangea, daffodil, wisteria,
+foxglove and oleander.
 
 ## Limitations
 - Only 15 plant types; any other plant will be mapped to one of them.
@@ -39,6 +42,5 @@ Source: [write here where you collected the images]
 - Small test sets for rare classes.
 
 ## Run locally
+```
 pip install -r requirements.txt
-python app.py
-Then open http://localhost:5000
