@@ -1,0 +1,142 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797259062.581618   17144 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797259079.692890   17144 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Found 3717 files belonging to 15 classes.
+I0000 00:00:1797259098.081787   17144 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Found 1054 files belonging to 15 classes.
+Found 588 files belonging to 15 classes.
+Number of classes: 15 ['castor_oil_plant', 'daffodil', 'daisy', 'dandelion', 'dieffenbachia', 'foxglove', 'hydrangea', 'lilies', 'lily_of_the_valley', 'oleander', 'rhubarb', 'rose', 'sunflower', 'tulip', 'wisteria']
+
+Training images per class:
+  castor_oil_plant       43
+  daffodil               139
+  daisy                  534
+  dandelion              736
+  dieffenbachia          41
+  foxglove               58
+  hydrangea              136
+  lilies                 41
+  lily_of_the_valley     40
+  oleander               58
+  rhubarb                38
+  rose                   548
+  sunflower              513
+  tulip                  688
+  wisteria               104
+
+Class weights: {'castor_oil_plant': 4.14, 'daffodil': 2.3, 'daisy': 1.17, 'dandelion': 1.0, 'dieffenbachia': 4.24, 'foxglove': 3.56, 'hydrangea': 2.33, 'lilies': 4.24, 'lily_of_the_valley': 4.29, 'oleander': 3.56, 'rhubarb': 4.4, 'rose': 1.16, 'sunflower': 1.2, 'tulip': 1.03, 'wisteria': 2.66}
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+C:\Users\POWER\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+←[1m 92/117←[0m ←[32m━━━━━━━━━━━━━━━←[0m←[37m━━━━━←[0m ←[1m1:35←[0m 4s/step - accuracy: 0.5258 - loss: 2.6105W0000 00:00:1797259460.881228   15600 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m398s←[0m 3s/step - accuracy: 0.5561 - loss: 2.4073 - val_accuracy: 0.7932 - val_loss: 0.7601
+Epoch 2/10
+←[1m 87/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m20s←[0m 679ms/step - accuracy: 0.7450 - loss: 1.2526W0000 00:00:1797259558.776804    6712 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m97s←[0m 822ms/step - accuracy: 0.7479 - loss: 1.2501 - val_accuracy: 0.8368 - val_loss: 0.5872
+Epoch 3/10
+←[1m 94/117←[0m ←[32m━━━━━━━━━━━━━━━━←[0m←[37m━━━━←[0m ←[1m15s←[0m 677ms/step - accuracy: 0.7989 - loss: 0.9678W0000 00:00:1797259659.960602    2572 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m98s←[0m 835ms/step - accuracy: 0.7974 - loss: 0.9672 - val_accuracy: 0.8567 - val_loss: 0.5019
+Epoch 4/10
+←[1m 87/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m20s←[0m 672ms/step - accuracy: 0.8100 - loss: 0.8486W0000 00:00:1797259752.838727   15812 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m97s←[0m 823ms/step - accuracy: 0.8144 - loss: 0.8440 - val_accuracy: 0.8596 - val_loss: 0.4861
+Epoch 5/10
+←[1m 80/117←[0m ←[32m━━━━━━━━━━━━━←[0m←[37m━━━━━━━←[0m ←[1m24s←[0m 659ms/step - accuracy: 0.8359 - loss: 0.7792W0000 00:00:1797259843.730015   17192 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m96s←[0m 813ms/step - accuracy: 0.8329 - loss: 0.7683 - val_accuracy: 0.8729 - val_loss: 0.4524
+Epoch 6/10
+←[1m 86/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m21s←[0m 687ms/step - accuracy: 0.8481 - loss: 0.6800W0000 00:00:1797259945.762307    6572 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m99s←[0m 842ms/step - accuracy: 0.8426 - loss: 0.6943 - val_accuracy: 0.8691 - val_loss: 0.4454
+Epoch 7/10
+←[1m101/117←[0m ←[32m━━━━━━━━━━━━━━━━━←[0m←[37m━━━←[0m ←[1m11s←[0m 738ms/step - accuracy: 0.8438 - loss: 0.6856W0000 00:00:1797260060.250511    5820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m105s←[0m 893ms/step - accuracy: 0.8413 - loss: 0.6844 - val_accuracy: 0.8805 - val_loss: 0.4408
+Epoch 8/10
+←[1m 86/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m20s←[0m 659ms/step - accuracy: 0.8561 - loss: 0.6282W0000 00:00:1797260147.103215    9392 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m95s←[0m 814ms/step - accuracy: 0.8563 - loss: 0.6258 - val_accuracy: 0.8738 - val_loss: 0.4263
+Epoch 9/10
+←[1m 89/117←[0m ←[32m━━━━━━━━━━━━━━━←[0m←[37m━━━━━←[0m ←[1m18s←[0m 654ms/step - accuracy: 0.8536 - loss: 0.6164W0000 00:00:1797260244.201832   16596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m96s←[0m 816ms/step - accuracy: 0.8499 - loss: 0.6346 - val_accuracy: 0.8691 - val_loss: 0.4374
+Epoch 10/10
+←[1m 88/117←[0m ←[32m━━━━━━━━━━━━━━━←[0m←[37m━━━━━←[0m ←[1m18s←[0m 647ms/step - accuracy: 0.8619 - loss: 0.5613W0000 00:00:1797260338.752363    3208 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m94s←[0m 796ms/step - accuracy: 0.8649 - loss: 0.5641 - val_accuracy: 0.8833 - val_loss: 0.4025
+Epoch 1/8
+←[1m 83/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m27s←[0m 810ms/step - accuracy: 0.7718 - loss: 1.2326W0000 00:00:1797260465.153659   11424 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m138s←[0m 988ms/step - accuracy: 0.7754 - loss: 1.2157 - val_accuracy: 0.8814 - val_loss: 0.3977
+Epoch 2/8
+←[1m 85/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m25s←[0m 808ms/step - accuracy: 0.8015 - loss: 0.9111W0000 00:00:1797260582.545959   11236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m113s←[0m 964ms/step - accuracy: 0.8028 - loss: 0.9083 - val_accuracy: 0.8814 - val_loss: 0.3914
+Epoch 3/8
+←[1m 89/117←[0m ←[32m━━━━━━━━━━━━━━━←[0m←[37m━━━━━←[0m ←[1m22s←[0m 808ms/step - accuracy: 0.8339 - loss: 0.7281W0000 00:00:1797260698.958111   17384 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m113s←[0m 960ms/step - accuracy: 0.8267 - loss: 0.7458 - val_accuracy: 0.8890 - val_loss: 0.3801
+Epoch 4/8
+←[1m 81/117←[0m ←[32m━━━━━━━━━━━━━←[0m←[37m━━━━━━━←[0m ←[1m29s←[0m 825ms/step - accuracy: 0.8256 - loss: 0.6908W0000 00:00:1797260836.425065   12100 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m145s←[0m 976ms/step - accuracy: 0.8224 - loss: 0.7055 - val_accuracy: 0.8918 - val_loss: 0.3693
+Epoch 5/8
+←[1m 84/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m27s←[0m 834ms/step - accuracy: 0.8475 - loss: 0.6635W0000 00:00:1797260954.267757   12916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m116s←[0m 984ms/step - accuracy: 0.8456 - loss: 0.6656 - val_accuracy: 0.8966 - val_loss: 0.3617
+Epoch 6/8
+←[1m 82/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m28s←[0m 813ms/step - accuracy: 0.8514 - loss: 0.6127W0000 00:00:1797261396.540961    7044 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m116s←[0m 984ms/step - accuracy: 0.8512 - loss: 0.6076 - val_accuracy: 0.8994 - val_loss: 0.3533
+Epoch 7/8
+←[1m 81/117←[0m ←[32m━━━━━━━━━━━━━←[0m←[37m━━━━━━━←[0m ←[1m30s←[0m 856ms/step - accuracy: 0.8615 - loss: 0.5820W0000 00:00:1797261514.879604   10404 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m118s←[0m 1s/step - accuracy: 0.8539 - loss: 0.5974 - val_accuracy: 0.9023 - val_loss: 0.3479
+Epoch 8/8
+←[1m 87/117←[0m ←[32m━━━━━━━━━━━━━━←[0m←[37m━━━━━━←[0m ←[1m25s←[0m 839ms/step - accuracy: 0.8718 - loss: 0.5260W0000 00:00:1797261635.899804   11816 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+←[1m117/117←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m116s←[0m 991ms/step - accuracy: 0.8679 - loss: 0.5348 - val_accuracy: 0.9032 - val_loss: 0.3425
+←[1m19/19←[0m ←[32m━━━━━━━━━━━━━━━━━━━━←[0m←[37m←[0m ←[1m11s←[0m 547ms/step - accuracy: 0.8827 - loss: 0.3612
+
+Overall test accuracy: 88.3%
+
+Accuracy per class:
+  castor_oil_plant       100.0%   (14 images)
+  daffodil                75.0%   (20 images)
+  daisy                   93.5%   (77 images)
+  dandelion               92.5%   (106 images)
+  dieffenbachia           92.3%   (13 images)
+  foxglove                93.3%   (15 images)
+  hydrangea              100.0%   (20 images)
+  lilies                  78.6%   (14 images)
+  lily_of_the_valley     100.0%   (14 images)
+  oleander                66.7%   (15 images)
+  rhubarb                 84.6%   (13 images)
+  rose                    88.6%   (79 images)
+  sunflower               90.5%   (74 images)
+  tulip                   77.8%   (99 images)
+  wisteria                93.3%   (15 images)
+
+Toxic plants predicted as SAFE: 20 of 252 (7.9%)
+   daffodil -> predicted as dandelion
+   lilies -> predicted as daisy
+   oleander -> predicted as sunflower
+   tulip -> predicted as sunflower
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+   tulip -> predicted as dandelion
+   tulip -> predicted as daisy
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+   tulip -> predicted as daisy
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+   tulip -> predicted as sunflower
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+   tulip -> predicted as rose
+
+Most frequent mistakes (true -> predicted):
+   tulip -> rose: 12
+   rose -> tulip: 5
+   dandelion -> daisy: 4
+   daisy -> dandelion: 3
+   sunflower -> dandelion: 3
+   daffodil -> oleander: 2
+   daffodil -> tulip: 2
+   daisy -> rose: 2
+   oleander -> lilies: 2
+   rhubarb -> tulip: 2
+
+Saved model.keras
